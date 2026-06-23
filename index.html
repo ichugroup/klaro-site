@@ -1,0 +1,414 @@
+<!doctype html>
+<!--
+  ============================================================================
+  KLARO — selling website (English).  Spanish twin: es.html
+  Static single-page site. No build step.
+
+  DEPLOY (pick one):
+   • Drag-and-drop: zip/drop this `site/` folder into Vercel or Netlify.
+   • Vercel CLI:    cd site && vercel        (then `vercel --prod`)
+   • Netlify CLI:   cd site && netlify deploy --dir=. --prod
+  Point domain getklaro.com at the deployment (Vercel/Netlify dashboard → Domains).
+
+  WIRE-LIVE TODOs (see app.js):
+   • Replace WhatsApp number +51 999 999 999 (WA_NUMBER in app.js).
+   • Wire CRM/webhook in app.js submit handler (marked TODO).
+   • Swap Unsplash/picsum placeholder images for real shots.
+   • Set real inbox (CONTACT_EMAIL in app.js).
+  ============================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Klaro — Websites that book customers. Live in 5 days.</title>
+  <meta name="description" content="Klaro builds conversion-focused websites for restaurants, clinics, lawyers and contractors. Live in 5 days. Proven on real hospitality brands." />
+  <meta property="og:title" content="Klaro — Websites that book customers. Live in 5 days." />
+  <meta property="og:description" content="Conversion-focused websites for restaurants, clinics, lawyers and contractors. Live in 5 days." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="relative">
+<div class="relative" style="z-index:2">
+
+  <!-- ===================== NAV ===================== -->
+  <header id="nav" class="fixed top-0 inset-x-0 z-40 transition-colors">
+    <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between" aria-label="Primary">
+      <a href="#top" class="font-display text-2xl font-black tracking-tight">Klaro<span class="accent">.</span></a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-[var(--muted)]">
+        <a href="#value" class="hover:text-[var(--ink)]">Why us</a>
+        <a href="#pricing" class="hover:text-[var(--ink)]">Pricing</a>
+        <a href="#work" class="hover:text-[var(--ink)]">Work</a>
+        <a href="#process" class="hover:text-[var(--ink)]">Process</a>
+        <a href="#faq" class="hover:text-[var(--ink)]">FAQ</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center text-sm font-semibold border border-[var(--line)] rounded-full overflow-hidden">
+          <span class="px-3 py-1 bg-[var(--ink)] text-white" aria-current="true">EN</span>
+          <a href="es.html" class="px-3 py-1 hover:bg-[var(--paper)]" aria-label="Cambiar a Español">ES</a>
+        </div>
+        <a href="#quote" class="btn btn-primary text-sm hidden sm:inline-flex">Get a quote</a>
+        <button id="burger" class="md:hidden p-2" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="hidden md:hidden nav-solid px-5 pb-5 pt-2 space-y-3 text-base font-medium">
+      <a href="#value" class="block">Why us</a>
+      <a href="#pricing" class="block">Pricing</a>
+      <a href="#work" class="block">Work</a>
+      <a href="#process" class="block">Process</a>
+      <a href="#faq" class="block">FAQ</a>
+      <div class="flex items-center gap-3 pt-2">
+        <a href="#quote" class="btn btn-primary text-sm flex-1">Get a quote</a>
+        <a href="es.html" class="btn btn-ghost text-sm">ES</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="pt-32 pb-14 md:pt-40 md:pb-20 px-5">
+    <div class="max-w-7xl mx-auto">
+      <p class="eyebrow mb-5 reveal">Web design that sells</p>
+      <h1 class="wordmark font-display font-black reveal">KLARO</h1>
+      <div class="mt-8 grid md:grid-cols-2 gap-8 md:items-end">
+        <p class="text-lg md:text-xl text-[var(--muted)] max-w-xl reveal">
+          Conversion-focused websites for restaurants, clinics, lawyers and contractors —
+          built to turn visitors into bookings, calls and orders. Launched in five days, not five months.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 md:justify-end reveal">
+          <a href="#quote" class="btn btn-primary text-base">Get a free quote</a>
+          <a href="#work" class="btn btn-ghost text-base">See the work</a>
+        </div>
+      </div>
+      <p class="mt-8 text-sm text-[var(--muted)] flex items-center gap-2 reveal">
+        <span class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+        Proven on real hospitality brands — Casa Ichu · Piano · Paradiso.
+      </p>
+    </div>
+  </section>
+
+  <div class="divider max-w-6xl mx-auto"></div>
+
+  <!-- ===================== VALUE PROPS ===================== -->
+  <section id="value" class="py-20 md:py-28 px-5">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal max-w-2xl">
+        <p class="eyebrow mb-3">The point</p>
+        <h2 class="font-display text-3xl md:text-4xl font-black">Sites that convert, not just look nice.</h2>
+        <p class="mt-4 text-[var(--muted)]">Pretty is easy. We design for the metric that pays your rent — more bookings, more calls, more orders.</p>
+      </div>
+      <div class="mt-12 grid md:grid-cols-3 gap-6">
+        <div class="card p-7 reveal">
+          <div class="w-11 h-11 rounded-xl bg-accent text-white flex items-center justify-center mb-5 text-xl">↗</div>
+          <h3 class="font-display text-xl font-bold">Built to convert</h3>
+          <p class="mt-2 text-[var(--muted)]">Clear CTAs, fast mobile, click-to-book and click-to-call wired in. Every screen has one job.</p>
+        </div>
+        <div class="card p-7 reveal">
+          <div class="w-11 h-11 rounded-xl bg-accent text-white flex items-center justify-center mb-5 text-xl">✎</div>
+          <h3 class="font-display text-xl font-bold">Copy that sells</h3>
+          <p class="mt-2 text-[var(--muted)]">Words written to win the customer, not impress designers. Outcome-first, jargon-free, bilingual ready.</p>
+        </div>
+        <div class="card p-7 reveal">
+          <div class="w-11 h-11 rounded-xl bg-accent text-white flex items-center justify-center mb-5 text-xl">⚡</div>
+          <h3 class="font-display text-xl font-bold">Live in 5 days</h3>
+          <p class="mt-2 text-[var(--muted)]">A tight, proven process gets you online this week — not stuck in revisions for months.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRICING ===================== -->
+  <section id="pricing" class="py-20 md:py-28 px-5 bg-white border-y border-[var(--line)]">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal text-center max-w-2xl mx-auto">
+        <p class="eyebrow mb-3">Packages</p>
+        <h2 class="font-display text-3xl md:text-4xl font-black">Simple pricing. No surprises.</h2>
+        <p class="mt-4 text-[var(--muted)]">Fixed scope, fixed price, fixed timeline. Pick a starting point — we'll confirm in the quote.</p>
+      </div>
+
+      <div class="mt-14 grid lg:grid-cols-3 gap-6 items-start">
+        <!-- Launch -->
+        <div class="card p-8 reveal">
+          <p class="eyebrow">Launch</p>
+          <p class="mt-3 font-display text-4xl font-black">$1,500</p>
+          <p class="text-sm text-[var(--muted)] mt-1">One-page landing site</p>
+          <ul class="mt-6 space-y-3 text-sm">
+            <li class="flex gap-2"><span class="accent">✓</span> High-converting single page</li>
+            <li class="flex gap-2"><span class="accent">✓</span> Mobile-first, fast load</li>
+            <li class="flex gap-2"><span class="accent">✓</span> Click-to-book / call / WhatsApp</li>
+            <li class="flex gap-2"><span class="accent">✓</span> Basic SEO + analytics</li>
+            <li class="flex gap-2"><span class="accent">✓</span> Live in 5 days</li>
+          </ul>
+          <a href="#quote" class="btn btn-ghost w-full mt-8">Start with Launch</a>
+        </div>
+
+        <!-- Growth (popular) -->
+        <div class="card tier-pop p-8 reveal lg:-mt-3" data-badge="Most popular">
+          <p class="eyebrow">Growth</p>
+          <p class="mt-3 font-display text-4xl font-black">$4,500</p>
+          <p class="text-sm text-[var(--muted)] mt-1">Up to 5-page website</p>
+          <ul class="mt-6 space-y-3 text-sm">
+            <li class="flex gap-2"><span class="accent">✓</span> Everything in Launch</li>
+            <li class="flex gap-2"><span class="accent">✓</span> Up to 5 pages (menu, services, about…)</li>
+            <li class="flex gap-2"><span class="accent">✓</span> Conversion copywriting</li>
+            <li class="flex gap-2"><span class="accent">✓</span> Reservations / lead forms + maps</li>
+            <li class="flex gap-2"><span class="accent">✓</span> Bilingual EN/ES option</li>
+            <li class="flex gap-2"><span class="accent">✓</span> Live in 5 days</li>
+          </ul>
+          <a href="#quote" class="btn btn-primary w-full mt-8">Choose Growth</a>
+        </div>
+
+        <!-- Authority -->
+        <div class="card p-8 reveal">
+          <p class="eyebrow">Authority</p>
+          <p class="mt-3 font-display text-4xl font-black">$9,000<span class="text-xl align-top">+</span></p>
+          <p class="text-sm text-[var(--muted)] mt-1">Premium custom build</p>
+          <ul class="mt-6 space-y-3 text-sm">
+            <li class="flex gap-2"><span class="accent">✓</span> Everything in Growth</li>
+            <li class="flex gap-2"><span class="accent">✓</span> Custom design system + photography direction</li>
+            <li class="flex gap-2"><span class="accent">✓</span> Booking / CRM / payments integrations</li>
+            <li class="flex gap-2"><span class="accent">✓</span> Multi-venue / multi-location</li>
+            <li class="flex gap-2"><span class="accent">✓</span> Priority support</li>
+          </ul>
+          <a href="#quote" class="btn btn-ghost w-full mt-8">Talk to us</a>
+        </div>
+      </div>
+
+      <p class="text-center mt-8 text-sm text-[var(--muted)]">
+        <span class="font-semibold text-[var(--ink)]">Care + Growth from $300/mo</span> — hosting, edits, updates and performance watch. Cancel anytime.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== PORTFOLIO ===================== -->
+  <section id="work" class="py-20 md:py-28 px-5">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal flex flex-wrap items-center gap-2.5">
+        <p class="eyebrow !mb-0 mr-2 self-center">Recent work</p>
+        <button class="work-pill is-active" data-filter="all">All</button>
+        <button class="work-pill" data-filter="hospitality">Hospitality</button>
+        <button class="work-pill" data-filter="health">Health</button>
+        <button class="work-pill" data-filter="professional">Professional</button>
+        <button class="work-pill" data-filter="trades">Trades</button>
+      </div>
+      <h2 class="mt-7 font-display text-3xl md:text-4xl font-black reveal">Built for businesses that need bookings.</h2>
+      <p class="mt-4 text-[var(--muted)] reveal max-w-2xl">Live demos below. Results shown are illustrative placeholders — real metrics shared on request.</p>
+
+      <div class="mt-12 grid sm:grid-cols-2 gap-6">
+        <a href="demos/restaurant/" class="card overflow-hidden group reveal block work-item" data-cat="hospitality">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=70" alt="Warm restaurant interior with set tables" loading="lazy" width="900" height="600" class="w-full h-56 object-cover" />
+          <div class="p-6">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-xl font-bold">Restaurant</h3>
+              <span class="text-xs font-semibold bg-[var(--paper)] border border-[var(--line)] rounded-full px-3 py-1">+38% reservations*</span>
+            </div>
+            <p class="mt-2 text-sm text-[var(--muted)]">Menu, reservations and click-to-book in one clean flow. <span class="accent font-medium group-hover:underline">View demo →</span></p>
+          </div>
+        </a>
+
+        <a href="demos/dental/" class="card overflow-hidden group reveal block work-item" data-cat="health">
+          <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=70" alt="Bright modern dental clinic reception" loading="lazy" width="900" height="600" class="w-full h-56 object-cover" />
+          <div class="p-6">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-xl font-bold">Dental Clinic</h3>
+              <span class="text-xs font-semibold bg-[var(--paper)] border border-[var(--line)] rounded-full px-3 py-1">+52% bookings*</span>
+            </div>
+            <p class="mt-2 text-sm text-[var(--muted)]">Trust-building site with online appointment requests. <span class="accent font-medium group-hover:underline">View demo →</span></p>
+          </div>
+        </a>
+
+        <a href="demos/law/" class="card overflow-hidden group reveal block work-item" data-cat="professional">
+          <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=900&q=70" alt="Law office with bookshelves and a desk" loading="lazy" width="900" height="600" class="w-full h-56 object-cover" />
+          <div class="p-6">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-xl font-bold">Law Firm</h3>
+              <span class="text-xs font-semibold bg-[var(--paper)] border border-[var(--line)] rounded-full px-3 py-1">2.4× consultations*</span>
+            </div>
+            <p class="mt-2 text-sm text-[var(--muted)]">Authority-first design that converts visitors to consultations. <span class="accent font-medium group-hover:underline">View demo →</span></p>
+          </div>
+        </a>
+
+        <a href="demos/contractor/" class="card overflow-hidden group reveal block work-item" data-cat="trades">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=70" alt="Contractor reviewing building plans on site" loading="lazy" width="900" height="600" class="w-full h-56 object-cover" />
+          <div class="p-6">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-xl font-bold">Contractor</h3>
+              <span class="text-xs font-semibold bg-[var(--paper)] border border-[var(--line)] rounded-full px-3 py-1">+61% quote requests*</span>
+            </div>
+            <p class="mt-2 text-sm text-[var(--muted)]">Portfolio + instant quote request, built for trust. <span class="accent font-medium group-hover:underline">View demo →</span></p>
+          </div>
+        </a>
+      </div>
+
+      <p class="mt-6 text-xs text-[var(--muted)]">*Illustrative placeholders. Real proof: live hospitality sites and tools for <span class="font-medium text-[var(--ink)]">Casa Ichu, Piano and Paradiso</span>.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PROCESS ===================== -->
+  <section id="process" class="py-20 md:py-28 px-5 bg-[var(--ink)] text-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal max-w-2xl">
+        <p class="eyebrow mb-3">How it works</p>
+        <h2 class="font-display text-3xl md:text-4xl font-black">From brief to live in five days.</h2>
+      </div>
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal">
+          <p class="font-display text-5xl font-black text-white/20">01</p>
+          <h3 class="font-display text-xl font-bold mt-2">Brief</h3>
+          <p class="mt-2 text-white/70 text-sm">A 30-minute call. We learn your business, your customer and your goal.</p>
+        </div>
+        <div class="reveal">
+          <p class="font-display text-5xl font-black text-white/20">02</p>
+          <h3 class="font-display text-xl font-bold mt-2">Build</h3>
+          <p class="mt-2 text-white/70 text-sm">We design and build the whole site — copy, layout, images and integrations.</p>
+        </div>
+        <div class="reveal">
+          <p class="font-display text-5xl font-black text-white/20">03</p>
+          <h3 class="font-display text-xl font-bold mt-2">Review</h3>
+          <p class="mt-2 text-white/70 text-sm">You review a live preview. One focused round of changes, fast.</p>
+        </div>
+        <div class="reveal">
+          <p class="font-display text-5xl font-black accent">04</p>
+          <h3 class="font-display text-xl font-bold mt-2">Live in 5 days</h3>
+          <p class="mt-2 text-white/70 text-sm">We launch on your domain and hand over the keys. You own it.</p>
+        </div>
+      </div>
+      <div class="mt-12"><a href="#quote" class="btn btn-primary">Start your brief</a></div>
+    </div>
+  </section>
+
+  <!-- ===================== WHY KLARO ===================== -->
+  <section class="py-20 md:py-28 px-5">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-start">
+      <div class="reveal">
+        <p class="eyebrow mb-3">Why Klaro</p>
+        <h2 class="font-display text-3xl md:text-4xl font-black">Clear work. Clear price. Clear results.</h2>
+        <p class="mt-4 text-[var(--muted)]">Klaro means clear. No agency theatre, no endless decks — a site that works, shipped this week.</p>
+      </div>
+      <ul class="space-y-5 reveal">
+        <li class="flex gap-4"><span class="text-accent text-xl">✓</span><div><p class="font-semibold">Outcome-obsessed</p><p class="text-sm text-[var(--muted)]">We optimise for bookings and calls, not awards.</p></div></li>
+        <li class="flex gap-4"><span class="text-accent text-xl">✓</span><div><p class="font-semibold">Fixed, honest pricing</p><p class="text-sm text-[var(--muted)]">You know the number before we start. No scope creep.</p></div></li>
+        <li class="flex gap-4"><span class="text-accent text-xl">✓</span><div><p class="font-semibold">Bilingual by default</p><p class="text-sm text-[var(--muted)]">English and Spanish, done right for local + tourist customers.</p></div></li>
+        <li class="flex gap-4"><span class="text-accent text-xl">✓</span><div><p class="font-semibold">You own everything</p><p class="text-sm text-[var(--muted)]">Your domain, your code, your accounts. No lock-in.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== TESTIMONIALS ===================== -->
+  <section class="py-20 md:py-28 px-5 bg-white border-y border-[var(--line)]">
+    <div class="max-w-6xl mx-auto">
+      <p class="eyebrow mb-3 reveal">What clients say</p>
+      <h2 class="font-display text-3xl md:text-4xl font-black reveal">Loved by the businesses we build for.</h2>
+      <div class="mt-12 grid md:grid-cols-3 gap-6">
+        <figure class="card p-7 reveal">
+          <blockquote class="text-lg leading-relaxed">"We had a real reservation flow live the same week. Bookings went up almost immediately."</blockquote>
+          <figcaption class="mt-5 text-sm text-[var(--muted)]"><span class="font-semibold text-[var(--ink)]">M. Restaurant Owner</span> · Cusco</figcaption>
+        </figure>
+        <figure class="card p-7 reveal">
+          <blockquote class="text-lg leading-relaxed">"Finally a site that brings in patients instead of just sitting there. Clear and fast."</blockquote>
+          <figcaption class="mt-5 text-sm text-[var(--muted)]"><span class="font-semibold text-[var(--ink)]">Dr. Clinic Director</span> · Lima</figcaption>
+        </figure>
+        <figure class="card p-7 reveal">
+          <blockquote class="text-lg leading-relaxed">"Professional, quick and no nonsense. The quote requests started the first week."</blockquote>
+          <figcaption class="mt-5 text-sm text-[var(--muted)]"><span class="font-semibold text-[var(--ink)]">J. Contractor</span> · Arequipa</figcaption>
+        </figure>
+      </div>
+      <p class="mt-6 text-xs text-[var(--muted)]">Sample testimonials shown for layout. Real references available on request.</p>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section id="faq" class="py-20 md:py-28 px-5">
+    <div class="max-w-3xl mx-auto">
+      <div class="reveal">
+        <p class="eyebrow mb-3">Questions</p>
+        <h2 class="font-display text-3xl md:text-4xl font-black">Straight answers.</h2>
+      </div>
+      <div class="mt-10 reveal">
+        <details class="py-5"><summary class="flex justify-between items-center font-semibold text-lg">How much does it really cost?<span class="faq-plus accent text-2xl">+</span></summary><p class="mt-3 text-[var(--muted)]">Three fixed tiers: Launch $1,500, Growth $4,500, Authority $9,000+. No hidden fees. Care plans from $300/mo are optional. You approve the number before any work starts.</p></details>
+        <details class="py-5"><summary class="flex justify-between items-center font-semibold text-lg">Can you really launch in 5 days?<span class="faq-plus accent text-2xl">+</span></summary><p class="mt-3 text-[var(--muted)]">Yes — for Launch and Growth, once we have your brief and content. Larger Authority builds take a bit longer; we'll give you the exact date in the quote.</p></details>
+        <details class="py-5"><summary class="flex justify-between items-center font-semibold text-lg">My nephew can build a site for free. Why pay you?<span class="faq-plus accent text-2xl">+</span></summary><p class="mt-3 text-[var(--muted)]">A free site that doesn't bring customers is the most expensive site you can own. We build for conversions, speed and trust — and you get it done this week, not "someday".</p></details>
+        <details class="py-5"><summary class="flex justify-between items-center font-semibold text-lg">Do I own the site?<span class="faq-plus accent text-2xl">+</span></summary><p class="mt-3 text-[var(--muted)]">Completely. Your domain, your hosting account, your code. No lock-in and no ransom if you ever leave.</p></details>
+        <details class="py-5"><summary class="flex justify-between items-center font-semibold text-lg">How do I pay?<span class="faq-plus accent text-2xl">+</span></summary><p class="mt-3 text-[var(--muted)]">Yape, bank transfer, Wise or Stripe (card). Usually 50% to start, 50% at launch.</p></details>
+        <details class="py-5"><summary class="flex justify-between items-center font-semibold text-lg">Can I add an online store later?<span class="faq-plus accent text-2xl">+</span></summary><p class="mt-3 text-[var(--muted)]">Absolutely. We build so e-commerce, online ordering or booking systems can be added when you're ready — no rebuild required.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FINAL CTA + LEAD FORM ===================== -->
+  <section id="quote" class="py-20 md:py-28 px-5 bg-[var(--ink)] text-white">
+    <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <p class="eyebrow mb-3">Get a quote</p>
+        <h2 class="font-display text-3xl md:text-4xl font-black">Tell us what you need. We'll reply today.</h2>
+        <p class="mt-4 text-white/70">Send a quick message and we'll come back with a fixed price and a launch date. No obligation.</p>
+        <p class="mt-6 text-white/70 text-sm">Prefer to chat now?
+          <a class="accent font-semibold" href="https://wa.me/51999999999?text=Hi%20Klaro!%20I'd%20like%20a%20quote." target="_blank" rel="noopener">WhatsApp us →</a>
+        </p>
+      </div>
+
+      <form id="lead-form" novalidate class="reveal bg-white text-[var(--ink)] rounded-2xl p-6 md:p-8 space-y-4">
+        <div>
+          <label class="block text-sm font-semibold mb-1" for="f-name">Name</label>
+          <input class="form-input" id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name" />
+          <p class="hidden text-sm accent mt-1" data-error-for="name"></p>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1" for="f-business">Business</label>
+          <input class="form-input" id="f-business" name="business" type="text" placeholder="e.g. Casa Ichu" />
+          <p class="hidden text-sm accent mt-1" data-error-for="business"></p>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1" for="f-contact">WhatsApp or email</label>
+          <input class="form-input" id="f-contact" name="contact" type="text" autocomplete="tel" placeholder="+51 999 999 999 or you@email.com" />
+          <p class="hidden text-sm accent mt-1" data-error-for="contact"></p>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1" for="f-need">What do you need?</label>
+          <textarea class="form-input" id="f-need" name="need" rows="3" placeholder="A new restaurant site with online reservations…"></textarea>
+          <p class="hidden text-sm accent mt-1" data-error-for="need"></p>
+        </div>
+        <button type="submit" class="btn btn-primary w-full text-base">Send & open WhatsApp</button>
+        <p id="form-success" class="hidden text-sm font-medium text-green-700 bg-green-50 border border-green-200 rounded-lg p-3"></p>
+        <a id="mail-fallback" class="hidden text-sm accent font-semibold underline" href="#">Or send it by email instead →</a>
+      </form>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="px-5 py-12 border-t border-[var(--line)]">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-6 md:items-center md:justify-between">
+      <div>
+        <p class="font-display text-2xl font-black">Klaro<span class="accent">.</span></p>
+        <p class="text-sm text-[var(--muted)] mt-1">Websites that book customers. Live in 5 days.</p>
+      </div>
+      <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-[var(--muted)]">
+        <a href="#pricing" class="hover:text-[var(--ink)]">Pricing</a>
+        <a href="#work" class="hover:text-[var(--ink)]">Work</a>
+        <a href="#faq" class="hover:text-[var(--ink)]">FAQ</a>
+        <a href="es.html" class="hover:text-[var(--ink)]">Español</a>
+        <a href="https://wa.me/51999999999" target="_blank" rel="noopener" class="hover:text-[var(--ink)]">WhatsApp</a>
+      </div>
+    </div>
+    <p class="max-w-6xl mx-auto mt-8 text-xs text-[var(--muted)]">© <span id="yr"></span> Klaro · getklaro.com · Cusco · Perú</p>
+  </footer>
+
+  <!-- ===================== STICKY WHATSAPP FAB ===================== -->
+  <a class="fab" href="https://wa.me/51999999999?text=Hi%20Klaro!%20I'd%20like%20a%20quote." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.4.7 4.6 1.9 6.5L3 29l7.2-2.3c1.8 1 3.7 1.5 5.8 1.5 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm0 22.7c-1.9 0-3.6-.5-5.1-1.4l-.4-.2-4.3 1.4 1.4-4.2-.3-.4c-1-1.6-1.6-3.4-1.6-5.4 0-5.6 4.6-10.2 10.2-10.2s10.2 4.6 10.2 10.2S21.6 25.7 16 25.7zm5.6-7.6c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.6 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/></svg>
+  </a>
+
+</div>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brasa &amp; Sal — Cocina contemporánea en Cusco</title>
+  <meta name="description" content="Brasa & Sal: cocina contemporánea al fuego en el corazón de Cusco. Reserva tu mesa en segundos." />
+  <meta property="og:title" content="Brasa & Sal — Cusco" />
+  <meta property="og:description" content="Cocina contemporánea al fuego en el corazón de Cusco." />
+  <meta property="og:type" content="restaurant" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand:   '#F4EEE4',
+            paper:  '#FBF8F2',
+            ember:  '#9A3412',
+            brasa:  '#B5462B',
+            clay:   '#7C4A33',
+            ink:    '#2A2520',
+            stone:  '#6B6258',
+            gold:   '#C2A878',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans:  ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-paper text-ink font-sans antialiased">
+
+  <!-- Klaro ribbon -->
+  <a href="https://getklaro.com" target="_blank" rel="noopener"
+     class="ribbon fixed top-0 right-0 z-[60] bg-ink text-sand text-[11px] tracking-wide px-3 py-1.5 rounded-bl-lg shadow-lg hover:bg-brasa transition-colors">
+    Demo by <span class="font-semibold">Klaro</span> — getklaro.com
+  </a>
+
+  <!-- Sticky nav -->
+  <header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <nav class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#inicio" class="font-serif text-2xl font-semibold tracking-tight leading-none">
+        Brasa <span class="text-brasa">&amp;</span> Sal
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-stone">
+        <a href="#historia" class="hover:text-ink transition-colors">Historia</a>
+        <a href="#menu" class="hover:text-ink transition-colors">Carta</a>
+        <a href="#galeria" class="hover:text-ink transition-colors">Galería</a>
+        <a href="#visita" class="hover:text-ink transition-colors">Visítanos</a>
+        <a href="#reservar"
+           class="bg-brasa text-paper px-4 py-2 rounded-full hover:bg-ember transition-colors font-medium">
+          Reservar mesa
+        </a>
+      </div>
+      <button id="menuBtn" class="md:hidden p-2 -mr-2" aria-label="Abrir menú">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </nav>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden bg-paper/95 backdrop-blur border-t border-sand">
+      <div class="px-5 py-4 flex flex-col gap-4 text-stone">
+        <a href="#historia" class="mobile-link">Historia</a>
+        <a href="#menu" class="mobile-link">Carta</a>
+        <a href="#galeria" class="mobile-link">Galería</a>
+        <a href="#visita" class="mobile-link">Visítanos</a>
+        <a href="#reservar" class="mobile-link bg-brasa text-paper text-center px-4 py-2.5 rounded-full font-medium">Reservar mesa</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="inicio" class="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1600&q=80"
+           alt="Mesa servida en Brasa & Sal" class="w-full h-full object-cover" loading="eager" />
+      <div class="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/55 to-ink/80"></div>
+    </div>
+    <div class="relative z-10 text-center px-5 max-w-3xl mx-auto pt-16">
+      <p class="text-gold tracking-[0.35em] text-xs sm:text-sm uppercase mb-5 reveal">Cusco · Perú</p>
+      <h1 class="font-serif text-white text-5xl sm:text-7xl font-semibold leading-[1.05] mb-5 reveal">
+        Brasa <span class="text-brasa">&amp;</span> Sal
+      </h1>
+      <p class="text-sand/90 text-lg sm:text-2xl font-light mb-9 reveal">
+        Cocina contemporánea al fuego, con el alma de los Andes.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 reveal">
+        <a href="#reservar"
+           class="w-full sm:w-auto bg-brasa text-paper px-8 py-3.5 rounded-full font-medium hover:bg-ember transition-colors shadow-lg">
+          Reservar mesa
+        </a>
+        <a id="heroWhatsapp" href="#"
+           class="w-full sm:w-auto bg-paper/10 text-white border border-white/30 px-8 py-3.5 rounded-full font-medium hover:bg-paper/20 transition-colors backdrop-blur">
+          Escríbenos por WhatsApp
+        </a>
+      </div>
+    </div>
+    <a href="#historia" class="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 text-white/70 animate-bounce" aria-label="Bajar">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </section>
+
+  <!-- Historia -->
+  <section id="historia" class="py-24 sm:py-32 px-5 sm:px-8">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+      <div class="reveal">
+        <p class="text-brasa tracking-[0.25em] text-xs uppercase mb-4">Nuestra historia</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold leading-tight mb-6">
+          Del fuego nace<br />lo esencial.
+        </h2>
+        <p class="text-stone leading-relaxed mb-4">
+          Nacimos de una idea simple: que el fuego y la sal bastan para revelar lo mejor de un producto.
+          En el corazón de Cusco, trabajamos con agricultores y pescadores que comparten esa obsesión
+          por lo bien hecho.
+        </p>
+        <p class="text-stone leading-relaxed">
+          Cada plato es una conversación entre la brasa, la altura y las manos que lo cultivan.
+          Una cocina contemporánea, honesta y profundamente local.
+        </p>
+      </div>
+      <div class="reveal">
+        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80"
+             alt="Chef trabajando al fuego" class="rounded-2xl shadow-xl w-full h-[420px] object-cover" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu" class="py-24 sm:py-32 px-5 sm:px-8 bg-sand">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <p class="text-brasa tracking-[0.25em] text-xs uppercase mb-4">La carta</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold">Para compartir a la mesa</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+        <article class="dish reveal bg-paper rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow">
+          <img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?auto=format&fit=crop&w=700&q=80" alt="Anticucho de corazón" class="w-full h-52 object-cover" loading="lazy" />
+          <div class="p-6">
+            <div class="flex justify-between items-baseline gap-3 mb-2">
+              <h3 class="font-serif text-2xl font-semibold">Anticucho de la casa</h3>
+              <span class="text-brasa font-medium whitespace-nowrap">S/ 38</span>
+            </div>
+            <p class="text-stone text-sm leading-relaxed">Corazón marinado a la brasa, chimichurri de huacatay y papa nativa.</p>
+          </div>
+        </article>
+
+        <article class="dish reveal bg-paper rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow">
+          <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=700&q=80" alt="Trucha de los Andes" class="w-full h-52 object-cover" loading="lazy" />
+          <div class="p-6">
+            <div class="flex justify-between items-baseline gap-3 mb-2">
+              <h3 class="font-serif text-2xl font-semibold">Trucha andina</h3>
+              <span class="text-brasa font-medium whitespace-nowrap">S/ 52</span>
+            </div>
+            <p class="text-stone text-sm leading-relaxed">Trucha al carbón, emulsión de rocoto suave y quinua tostada.</p>
+          </div>
+        </article>
+
+        <article class="dish reveal bg-paper rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow">
+          <img src="https://images.unsplash.com/photo-1546964124-0cce460f38ef?auto=format&fit=crop&w=700&q=80" alt="Costillas a la brasa" class="w-full h-52 object-cover" loading="lazy" />
+          <div class="p-6">
+            <div class="flex justify-between items-baseline gap-3 mb-2">
+              <h3 class="font-serif text-2xl font-semibold">Costilla 12 horas</h3>
+              <span class="text-brasa font-medium whitespace-nowrap">S/ 68</span>
+            </div>
+            <p class="text-stone text-sm leading-relaxed">Cocción lenta a la leña, glaseado de chicha de jora y puré ahumado.</p>
+          </div>
+        </article>
+
+        <article class="dish reveal bg-paper rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow">
+          <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=700&q=80" alt="Ensalada de la huerta" class="w-full h-52 object-cover" loading="lazy" />
+          <div class="p-6">
+            <div class="flex justify-between items-baseline gap-3 mb-2">
+              <h3 class="font-serif text-2xl font-semibold">Huerta de altura</h3>
+              <span class="text-brasa font-medium whitespace-nowrap">S/ 34</span>
+            </div>
+            <p class="text-stone text-sm leading-relaxed">Vegetales de temporada al rescoldo, queso andino y vinagreta de maíz morado.</p>
+          </div>
+        </article>
+
+        <article class="dish reveal bg-paper rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow">
+          <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=700&q=80" alt="Postre de lúcuma" class="w-full h-52 object-cover" loading="lazy" />
+          <div class="p-6">
+            <div class="flex justify-between items-baseline gap-3 mb-2">
+              <h3 class="font-serif text-2xl font-semibold">Lúcuma &amp; cacao</h3>
+              <span class="text-brasa font-medium whitespace-nowrap">S/ 28</span>
+            </div>
+            <p class="text-stone text-sm leading-relaxed">Helado de lúcuma, crumble de cacao de Quillabamba y miel de caña.</p>
+          </div>
+        </article>
+
+        <article class="dish reveal bg-paper rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow">
+          <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=700&q=80" alt="Coctelería de autor" class="w-full h-52 object-cover" loading="lazy" />
+          <div class="p-6">
+            <div class="flex justify-between items-baseline gap-3 mb-2">
+              <h3 class="font-serif text-2xl font-semibold">Brasa Sour</h3>
+              <span class="text-brasa font-medium whitespace-nowrap">S/ 32</span>
+            </div>
+            <p class="text-stone text-sm leading-relaxed">Pisco macerado en ají ahumado, lima y espuma de clara. Nuestra firma.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería -->
+  <section id="galeria" class="py-24 sm:py-32 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <p class="text-brasa tracking-[0.25em] text-xs uppercase mb-4">Galería</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold">El ambiente</h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Salón" class="reveal rounded-xl object-cover h-40 sm:h-56 w-full" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?auto=format&fit=crop&w=600&q=80" alt="Plato emplatado" class="reveal rounded-xl object-cover h-40 sm:h-56 w-full" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=600&q=80" alt="Brasas" class="reveal rounded-xl object-cover h-40 sm:h-56 w-full" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1592861956120-e524fc739696?auto=format&fit=crop&w=600&q=80" alt="Barra" class="reveal rounded-xl object-cover h-40 sm:h-56 w-full" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80" alt="Comedor" class="reveal rounded-xl object-cover h-40 sm:h-56 w-full" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=600&q=80" alt="Detalle plato" class="reveal rounded-xl object-cover h-40 sm:h-56 w-full" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=600&q=80" alt="Cocina abierta" class="reveal rounded-xl object-cover h-40 sm:h-56 w-full" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?auto=format&fit=crop&w=600&q=80" alt="Vino" class="reveal rounded-xl object-cover h-40 sm:h-56 w-full" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Visítanos: horario + mapa -->
+  <section id="visita" class="py-24 sm:py-32 px-5 sm:px-8 bg-ink text-sand">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <p class="text-gold tracking-[0.25em] text-xs uppercase mb-4">Visítanos</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-white mb-8">Horarios &amp; ubicación</h2>
+        <div class="space-y-5 text-sand/90">
+          <div class="flex justify-between border-b border-white/10 pb-3">
+            <span class="font-medium">Martes – Jueves</span><span>12:30 – 22:00</span>
+          </div>
+          <div class="flex justify-between border-b border-white/10 pb-3">
+            <span class="font-medium">Viernes – Sábado</span><span>12:30 – 23:30</span>
+          </div>
+          <div class="flex justify-between border-b border-white/10 pb-3">
+            <span class="font-medium">Domingo</span><span>12:30 – 17:00</span>
+          </div>
+          <div class="flex justify-between text-sand/60">
+            <span class="font-medium">Lunes</span><span>Cerrado</span>
+          </div>
+        </div>
+        <div class="mt-8 space-y-2 text-sand/90">
+          <p>📍 Calle Plateros 348, Centro Histórico, Cusco</p>
+          <p>📞 <a href="tel:+51999999999" class="hover:text-gold">+51 999 999 999</a></p>
+          <p>✉️ <a href="mailto:hola@brasaysal.pe" class="hover:text-gold">hola@brasaysal.pe</a></p>
+        </div>
+      </div>
+      <div class="reveal rounded-2xl overflow-hidden shadow-2xl h-[380px]">
+        <iframe
+          title="Mapa Brasa & Sal Cusco"
+          src="https://www.google.com/maps?q=Cusco,Peru&output=embed"
+          width="100%" height="100%" style="border:0;" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservar -->
+  <section id="reservar" class="py-24 sm:py-32 px-5 sm:px-8">
+    <div class="max-w-2xl mx-auto">
+      <div class="text-center mb-10 reveal">
+        <p class="text-brasa tracking-[0.25em] text-xs uppercase mb-4">Reservas</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold mb-4">Reserva tu mesa</h2>
+        <p class="text-stone">Completa el formulario y confirmamos al instante por WhatsApp.</p>
+      </div>
+
+      <form id="reservaForm" class="reveal bg-sand rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+        <div>
+          <label for="nombre" class="block text-sm font-medium mb-1.5">Nombre</label>
+          <input id="nombre" name="nombre" type="text" required placeholder="Tu nombre"
+                 class="w-full rounded-lg border border-clay/20 bg-paper px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brasa/40" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="fecha" class="block text-sm font-medium mb-1.5">Fecha</label>
+            <input id="fecha" name="fecha" type="date" required
+                   class="w-full rounded-lg border border-clay/20 bg-paper px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brasa/40" />
+          </div>
+          <div>
+            <label for="hora" class="block text-sm font-medium mb-1.5">Hora</label>
+            <input id="hora" name="hora" type="time" required value="20:00"
+                   class="w-full rounded-lg border border-clay/20 bg-paper px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brasa/40" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="personas" class="block text-sm font-medium mb-1.5"># de personas</label>
+            <select id="personas" name="personas"
+                    class="w-full rounded-lg border border-clay/20 bg-paper px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brasa/40">
+              <option>1</option><option>2</option><option selected>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8+</option>
+            </select>
+          </div>
+          <div>
+            <label for="whatsapp" class="block text-sm font-medium mb-1.5">Tu WhatsApp</label>
+            <input id="whatsapp" name="whatsapp" type="tel" required placeholder="+51 9XX XXX XXX"
+                   class="w-full rounded-lg border border-clay/20 bg-paper px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brasa/40" />
+          </div>
+        </div>
+        <button type="submit"
+                class="w-full bg-brasa text-paper font-medium py-3.5 rounded-full hover:bg-ember transition-colors shadow-lg flex items-center justify-center gap-2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.989-1.607z"/></svg>
+          Confirmar por WhatsApp
+        </button>
+        <p class="text-center text-xs text-stone">Se abrirá WhatsApp con tu reserva lista para enviar.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Reseñas -->
+  <section id="resenas" class="py-24 sm:py-32 px-5 sm:px-8 bg-sand">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <p class="text-brasa tracking-[0.25em] text-xs uppercase mb-4">Reseñas</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold">Lo que dicen</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <figure class="reveal bg-paper rounded-2xl p-7 shadow-sm">
+          <div class="text-gold mb-3">★★★★★</div>
+          <blockquote class="text-stone leading-relaxed mb-5">"La mejor experiencia gastronómica que tuvimos en Cusco. La costilla de 12 horas es inolvidable."</blockquote>
+          <figcaption class="font-medium">Mariana P. <span class="text-stone font-normal text-sm">· Lima</span></figcaption>
+        </figure>
+        <figure class="reveal bg-paper rounded-2xl p-7 shadow-sm">
+          <div class="text-gold mb-3">★★★★★</div>
+          <blockquote class="text-stone leading-relaxed mb-5">"Ambiente cálido, atención impecable y una carta que respeta el producto local. Volveremos."</blockquote>
+          <figcaption class="font-medium">Thomas K. <span class="text-stone font-normal text-sm">· Berlín</span></figcaption>
+        </figure>
+        <figure class="reveal bg-paper rounded-2xl p-7 shadow-sm">
+          <div class="text-gold mb-3">★★★★★</div>
+          <blockquote class="text-stone leading-relaxed mb-5">"Reservé por WhatsApp en segundos. El Brasa Sour es de otro nivel. Totalmente recomendado."</blockquote>
+          <figcaption class="font-medium">Lucía R. <span class="text-stone font-normal text-sm">· Arequipa</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-ink text-sand/80 pt-16 pb-28 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto grid sm:grid-cols-3 gap-10">
+      <div>
+        <p class="font-serif text-2xl font-semibold text-white mb-3">Brasa <span class="text-brasa">&amp;</span> Sal</p>
+        <p class="text-sm leading-relaxed">Cocina contemporánea al fuego en el corazón de Cusco.</p>
+      </div>
+      <div class="text-sm space-y-2">
+        <p class="text-white font-medium mb-3">Contacto</p>
+        <p>Calle Plateros 348, Cusco</p>
+        <p><a href="tel:+51999999999" class="hover:text-gold">+51 999 999 999</a></p>
+        <p><a href="mailto:hola@brasaysal.pe" class="hover:text-gold">hola@brasaysal.pe</a></p>
+      </div>
+      <div class="text-sm">
+        <p class="text-white font-medium mb-3">Síguenos</p>
+        <div class="flex gap-4">
+          <a href="#" aria-label="Instagram" class="hover:text-gold transition-colors">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 01-1.38-.9 3.7 3.7 0 01-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07c-1.28.06-2.15.26-2.91.56-.79.3-1.46.72-2.13 1.38C1.35 2.68.93 3.35.63 4.14c-.3.76-.5 1.63-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13.67.66 1.34 1.08 2.13 1.38.76.3 1.63.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.28-.06 2.15-.26 2.91-.56a5.86 5.86 0 002.13-1.38 5.86 5.86 0 001.38-2.13c.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.15-.56-2.91a5.86 5.86 0 00-1.38-2.13A5.86 5.86 0 0019.86.63c-.76-.3-1.63-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 105.84 12 6.16 6.16 0 0012 5.84zm0 10.16A4 4 0 1116 12a4 4 0 01-4 4zm6.4-11.85a1.44 1.44 0 11-1.44-1.44 1.44 1.44 0 011.44 1.44z"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook" class="hover:text-gold transition-colors">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.03 4.39 11.03 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
+          </a>
+          <a href="#" aria-label="WhatsApp" class="hover:text-gold transition-colors">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.989-1.607z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto mt-12 pt-6 border-t border-white/10 text-xs text-sand/50 flex flex-col sm:flex-row justify-between gap-2">
+      <p>© <span id="year"></span> Brasa &amp; Sal · Cusco, Perú</p>
+      <p>Sitio demo por <a href="https://getklaro.com" class="text-gold hover:underline">Klaro</a></p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp FAB -->
+  <a id="fab" href="#" aria-label="Escríbenos por WhatsApp"
+     class="fixed bottom-5 right-5 z-50 bg-[#25D366] text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-transform">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.989-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+  </a>
+
+  <script src="app.js"></script>
+</body>
+</html>

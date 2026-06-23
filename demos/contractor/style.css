@@ -1,0 +1,36 @@
+/* Summit Roofing & Exteriors — demo template for Klaro (getklaro.com) */
+
+:root {
+  --hivis: #ff6a00;
+  --hivisy: #ffc400;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { text-rendering: optimizeLegibility; }
+
+/* Custom selection */
+::selection { background: var(--hivis); color: #0c1118; }
+
+/* Slow pulse for the call FAB */
+@keyframes pulseSlow {
+  0%, 100% { box-shadow: 0 10px 25px -5px rgba(0,0,0,.5), 0 0 0 0 rgba(255,106,0,.5); }
+  50%      { box-shadow: 0 10px 25px -5px rgba(0,0,0,.5), 0 0 0 12px rgba(255,106,0,0); }
+}
+.animate-pulse-slow { animation: pulseSlow 2.2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .animate-pulse-slow { animation: none; } }
+
+/* FAQ marker */
+details > summary { list-style: none; position: relative; padding-right: 1.5rem; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::after {
+  content: "+";
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  color: var(--hivis); font-weight: 700; font-size: 1.25rem; line-height: 1;
+}
+details[open] > summary::after { content: "\2013"; }
+
+/* Image fallback while Unsplash loads */
+img { background-color: #1c2632; }
+
+/* Honeypot */
+.hp { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }

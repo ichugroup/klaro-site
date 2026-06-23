@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonrisa Dental Studio — Odontología moderna en Lima</title>
+  <meta name="description" content="Clínica dental moderna en Lima. Limpieza, blanqueamiento, ortodoncia e implantes. Agenda tu cita por WhatsApp hoy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            teal: { 50:'#f0fbfa',100:'#d6f3f0',200:'#aee7e2',300:'#7ad6d0',400:'#46bdb8',500:'#2aa39f',600:'#1f8480',700:'#1d6a68',800:'#1c5554',900:'#1b4746' },
+            sky:  { 50:'#f1f8fd',100:'#e0effb',200:'#baddf6',300:'#86c4ef',400:'#4aa5e4',500:'#2487d2',600:'#156bb3',700:'#135691',800:'#154978',900:'#163e64' },
+          },
+          fontFamily: {
+            sans: ['Inter','system-ui','sans-serif'],
+            display: ['Fraunces','Georgia','serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="font-sans text-slate-700 bg-white antialiased">
+
+  <!-- Demo ribbon -->
+  <a href="https://getklaro.com" target="_blank" rel="noopener"
+     class="klaro-ribbon">Demo by Klaro · getklaro.com</a>
+
+  <!-- Sticky nav -->
+  <header id="nav" class="fixed top-0 inset-x-0 z-40 transition-all duration-300">
+    <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-2 font-display text-xl text-teal-700">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-teal-500 text-white text-base">🦷</span>
+        Sonrisa<span class="text-slate-800">Dental</span>
+      </a>
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#servicios" class="hover:text-teal-600 transition">Servicios</a>
+        <a href="#nosotros" class="hover:text-teal-600 transition">Nosotros</a>
+        <a href="#resultados" class="hover:text-teal-600 transition">Resultados</a>
+        <a href="#equipo" class="hover:text-teal-600 transition">Equipo</a>
+        <a href="#faq" class="hover:text-teal-600 transition">FAQ</a>
+      </div>
+      <a href="#cita" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-teal-500 hover:bg-teal-600 text-white text-sm font-semibold px-5 py-2.5 shadow-sm transition">
+        Agenda tu cita
+      </a>
+      <button id="navToggle" class="md:hidden text-slate-700 text-2xl" aria-label="Menú">☰</button>
+    </nav>
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 px-5 py-4 space-y-3 text-sm font-medium text-slate-700">
+      <a href="#servicios" class="block">Servicios</a>
+      <a href="#nosotros" class="block">Nosotros</a>
+      <a href="#resultados" class="block">Resultados</a>
+      <a href="#equipo" class="block">Equipo</a>
+      <a href="#faq" class="block">FAQ</a>
+      <a href="#cita" class="block text-teal-600 font-semibold">Agenda tu cita →</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="inicio" class="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-gradient-to-b from-teal-50 via-sky-50 to-white">
+    <div class="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-teal-200/40 blur-3xl"></div>
+    <div class="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-sky-200/40 blur-3xl"></div>
+    <div class="relative max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="inline-flex items-center gap-2 rounded-full bg-white text-teal-700 text-xs font-semibold px-3 py-1 shadow-sm ring-1 ring-teal-100">
+          ⭐ 4.9/5 · +2,500 pacientes felices
+        </span>
+        <h1 class="mt-5 font-display text-4xl md:text-5xl leading-tight text-slate-900">
+          Tu mejor sonrisa empieza con una <span class="text-teal-600">cita</span>.
+        </h1>
+        <p class="mt-5 text-lg text-slate-600 max-w-md">
+          Odontología moderna, indolora y de confianza en el corazón de Lima. Agenda en segundos por WhatsApp.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#cita" class="inline-flex items-center gap-2 rounded-full bg-teal-500 hover:bg-teal-600 text-white font-semibold px-7 py-3.5 shadow-md shadow-teal-500/20 transition">
+            Agenda tu cita
+          </a>
+          <a id="heroWa" href="#" class="inline-flex items-center gap-2 rounded-full bg-white hover:bg-slate-50 text-slate-800 font-semibold px-7 py-3.5 shadow-sm ring-1 ring-slate-200 transition">
+            <span class="text-green-500">💬</span> WhatsApp directo
+          </a>
+        </div>
+        <div class="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-sm text-slate-500">
+          <span class="flex items-center gap-2">🛡️ Bioseguridad certificada</span>
+          <span class="flex items-center gap-2">🏆 +12 años de experiencia</span>
+          <span class="flex items-center gap-2">💳 Financiamiento sin intereses</span>
+        </div>
+      </div>
+      <div class="relative">
+        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80"
+             alt="Paciente sonriendo en consulta dental" loading="eager"
+             class="rounded-3xl shadow-2xl shadow-teal-900/10 w-full object-cover h-[420px] md:h-[480px]" />
+        <div class="absolute -bottom-6 -left-4 md:-left-8 bg-white rounded-2xl shadow-xl px-5 py-4 ring-1 ring-slate-100">
+          <p class="text-2xl font-display text-teal-600 leading-none">+2,500</p>
+          <p class="text-xs text-slate-500 mt-1">sonrisas transformadas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust logos strip -->
+  <div class="border-y border-slate-100 bg-white">
+    <div class="max-w-6xl mx-auto px-5 py-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-slate-400 text-sm font-medium">
+      <span>Atendemos seguros:</span>
+      <span class="font-semibold text-slate-500">Pacífico</span>
+      <span class="font-semibold text-slate-500">Rímac</span>
+      <span class="font-semibold text-slate-500">Mapfre</span>
+      <span class="font-semibold text-slate-500">La Positiva</span>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="servicios" class="py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-teal-600 font-semibold text-sm uppercase tracking-wide">Nuestros servicios</p>
+        <h2 class="mt-2 font-display text-3xl md:text-4xl text-slate-900">Todo para tu sonrisa, en un solo lugar</h2>
+        <p class="mt-4 text-slate-600">Tratamientos modernos con tecnología de última generación y precios transparentes.</p>
+      </div>
+      <div id="servicesGrid" class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <p class="mt-8 text-center text-xs text-slate-400">Precios referenciales "desde". El plan final se define en tu evaluación.</p>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section id="nosotros" class="py-20 md:py-28 bg-slate-50">
+    <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-14 items-center">
+      <div class="relative">
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80"
+             alt="Consultorio dental moderno y limpio" loading="lazy"
+             class="rounded-3xl shadow-xl w-full object-cover h-[420px]" />
+      </div>
+      <div>
+        <p class="text-teal-600 font-semibold text-sm uppercase tracking-wide">¿Por qué elegirnos?</p>
+        <h2 class="mt-2 font-display text-3xl md:text-4xl text-slate-900">Cuidado serio, trato humano</h2>
+        <p class="mt-4 text-slate-600">Combinamos protocolos clínicos estrictos con la calidez que mereces. Tu tranquilidad es parte del tratamiento.</p>
+        <div class="mt-8 grid grid-cols-3 gap-4 text-center">
+          <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100">
+            <p class="font-display text-3xl text-teal-600">12+</p>
+            <p class="text-xs text-slate-500 mt-1">años de experiencia</p>
+          </div>
+          <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100">
+            <p class="font-display text-3xl text-teal-600">2.5k</p>
+            <p class="text-xs text-slate-500 mt-1">pacientes atendidos</p>
+          </div>
+          <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100">
+            <p class="font-display text-3xl text-teal-600">100%</p>
+            <p class="text-xs text-slate-500 mt-1">bioseguridad</p>
+          </div>
+        </div>
+        <ul class="mt-8 space-y-3 text-slate-700">
+          <li class="flex items-start gap-3"><span class="text-teal-500 mt-0.5">✓</span> Esterilización certificada y material descartable en cada cita.</li>
+          <li class="flex items-start gap-3"><span class="text-teal-500 mt-0.5">✓</span> Diagnóstico digital con radiografía y escáner intraoral.</li>
+          <li class="flex items-start gap-3"><span class="text-teal-500 mt-0.5">✓</span> Planes de pago flexibles y sin intereses.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before / After -->
+  <section id="resultados" class="py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-teal-600 font-semibold text-sm uppercase tracking-wide">Resultados reales</p>
+        <h2 class="mt-2 font-display text-3xl md:text-4xl text-slate-900">Antes y después</h2>
+        <p class="mt-4 text-slate-600">Transformaciones de pacientes reales de Sonrisa Dental Studio.</p>
+      </div>
+      <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <figure class="group relative rounded-3xl overflow-hidden shadow-lg">
+          <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=700&q=80" alt="Resultado blanqueamiento" loading="lazy" class="h-72 w-full object-cover group-hover:scale-105 transition duration-500" />
+          <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent text-white text-sm p-4 font-medium">Blanqueamiento profesional</figcaption>
+        </figure>
+        <figure class="group relative rounded-3xl overflow-hidden shadow-lg">
+          <img src="https://images.unsplash.com/photo-1595003500447-88a4c4ca910b?auto=format&fit=crop&w=700&q=80" alt="Resultado ortodoncia" loading="lazy" class="h-72 w-full object-cover group-hover:scale-105 transition duration-500" />
+          <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent text-white text-sm p-4 font-medium">Ortodoncia invisible</figcaption>
+        </figure>
+        <figure class="group relative rounded-3xl overflow-hidden shadow-lg">
+          <img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?auto=format&fit=crop&w=700&q=80" alt="Resultado carillas" loading="lazy" class="h-72 w-full object-cover group-hover:scale-105 transition duration-500" />
+          <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent text-white text-sm p-4 font-medium">Diseño de sonrisa</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section id="equipo" class="py-20 md:py-28 bg-slate-50">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-teal-600 font-semibold text-sm uppercase tracking-wide">Nuestro equipo</p>
+        <h2 class="mt-2 font-display text-3xl md:text-4xl text-slate-900">Especialistas que te cuidan</h2>
+      </div>
+      <div id="teamGrid" class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-teal-600 font-semibold text-sm uppercase tracking-wide">Testimonios</p>
+        <h2 class="mt-2 font-display text-3xl md:text-4xl text-slate-900">Lo que dicen nuestros pacientes</h2>
+      </div>
+      <div id="reviewsGrid" class="mt-14 grid md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Appointment -->
+  <section id="cita" class="py-20 md:py-28 bg-gradient-to-br from-teal-600 to-sky-700 text-white">
+    <div class="max-w-5xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="font-display text-3xl md:text-4xl">Agenda tu cita en 1 minuto</h2>
+        <p class="mt-4 text-teal-50/90">Completa el formulario y te confirmamos por WhatsApp. Sin esperas, sin complicaciones.</p>
+        <ul class="mt-8 space-y-3 text-teal-50">
+          <li class="flex items-center gap-3">📍 Av. La Sonrisa 123, Miraflores, Lima</li>
+          <li class="flex items-center gap-3">🕗 Lun–Sáb · 9:00 a.m. – 8:00 p.m.</li>
+          <li class="flex items-center gap-3">💬 +51 999 999 999</li>
+        </ul>
+      </div>
+      <form id="bookingForm" class="bg-white rounded-3xl shadow-2xl p-6 md:p-8 text-slate-700 space-y-4">
+        <div>
+          <label class="block text-sm font-medium mb-1" for="nombre">Nombre completo</label>
+          <input id="nombre" name="nombre" required type="text" placeholder="María Pérez"
+                 class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:ring-2 focus:ring-teal-400 focus:border-teal-400 outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1" for="servicio">Servicio de interés</label>
+          <select id="servicio" name="servicio" required
+                  class="w-full rounded-xl border border-slate-200 px-4 py-3 bg-white focus:ring-2 focus:ring-teal-400 focus:border-teal-400 outline-none">
+            <option value="">Selecciona…</option>
+            <option>Limpieza dental</option>
+            <option>Blanqueamiento</option>
+            <option>Ortodoncia</option>
+            <option>Implantes</option>
+            <option>Diseño de sonrisa</option>
+            <option>Evaluación general</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1" for="fecha">Fecha preferida</label>
+          <input id="fecha" name="fecha" type="date"
+                 class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:ring-2 focus:ring-teal-400 focus:border-teal-400 outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1" for="whatsapp">Tu WhatsApp</label>
+          <input id="whatsapp" name="whatsapp" type="tel" placeholder="+51 9XX XXX XXX"
+                 class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:ring-2 focus:ring-teal-400 focus:border-teal-400 outline-none" />
+        </div>
+        <button type="submit"
+                class="w-full rounded-xl bg-teal-500 hover:bg-teal-600 text-white font-semibold py-3.5 shadow-md transition flex items-center justify-center gap-2">
+          💬 Enviar por WhatsApp
+        </button>
+        <p class="text-xs text-center text-slate-400">Al enviar, abrimos WhatsApp con tus datos listos.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-20 md:py-28">
+    <div class="max-w-3xl mx-auto px-5">
+      <div class="text-center">
+        <p class="text-teal-600 font-semibold text-sm uppercase tracking-wide">Preguntas frecuentes</p>
+        <h2 class="mt-2 font-display text-3xl md:text-4xl text-slate-900">Resolvemos tus dudas</h2>
+      </div>
+      <div id="faqList" class="mt-12 space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 pt-16 pb-10">
+    <div class="max-w-6xl mx-auto px-5 grid sm:grid-cols-2 md:grid-cols-4 gap-10">
+      <div>
+        <p class="font-display text-xl text-white flex items-center gap-2">🦷 Sonrisa Dental</p>
+        <p class="mt-3 text-sm text-slate-400">Odontología moderna y de confianza en Miraflores, Lima.</p>
+      </div>
+      <div>
+        <p class="font-semibold text-white text-sm mb-3">Servicios</p>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li><a href="#servicios" class="hover:text-teal-300">Limpieza</a></li>
+          <li><a href="#servicios" class="hover:text-teal-300">Blanqueamiento</a></li>
+          <li><a href="#servicios" class="hover:text-teal-300">Ortodoncia</a></li>
+          <li><a href="#servicios" class="hover:text-teal-300">Implantes</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold text-white text-sm mb-3">Contacto</p>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li>Av. La Sonrisa 123, Miraflores</li>
+          <li>+51 999 999 999</li>
+          <li>hola@sonrisadental.pe</li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold text-white text-sm mb-3">Síguenos</p>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li><a href="#" class="hover:text-teal-300">Instagram</a></li>
+          <li><a href="#" class="hover:text-teal-300">Facebook</a></li>
+          <li><a href="#" class="hover:text-teal-300">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-5 mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-500">
+      <p>© 2026 Sonrisa Dental Studio. Demo ficticio.</p>
+      <p>Diseñado por <a href="https://getklaro.com" class="text-teal-300 hover:text-teal-200">Klaro · getklaro.com</a></p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp FAB -->
+  <a id="waFab" href="#" target="_blank" rel="noopener"
+     class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-green-500 hover:bg-green-600 text-white font-semibold pl-4 pr-5 py-3 shadow-xl shadow-green-600/30 transition">
+    <span class="text-lg">💬</span> <span class="hidden sm:inline">Escríbenos</span>
+  </a>
+
+  <script src="app.js"></script>
+</body>
+</html>

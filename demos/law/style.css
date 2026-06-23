@@ -1,0 +1,218 @@
+/* Hartwell Legal — demo styles (layered on Tailwind Play CDN) */
+
+:root {
+  --navy: #0e1b33;
+  --navy-deep: #0a1426;
+  --gold: #b8923f;
+  --gold-light: #d4af68;
+  --paper: #f7f5f0;
+}
+
+body { -webkit-font-smoothing: antialiased; }
+
+/* Klaro ribbon */
+.klaro-ribbon {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+  background: rgba(10, 20, 38, 0.9);
+  color: #d4af68;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  padding: 5px 12px;
+  border-top-right-radius: 6px;
+  backdrop-filter: blur(4px);
+  border-top: 1px solid rgba(212, 175, 104, 0.3);
+  border-right: 1px solid rgba(212, 175, 104, 0.3);
+  transition: opacity 0.2s;
+}
+.klaro-ribbon:hover { opacity: 0.7; }
+
+/* Nav default (transparent over hero) */
+#nav { background: transparent; }
+#nav .nav-brand,
+#nav .nav-links a,
+#nav .nav-phone { color: var(--paper); }
+#nav.scrolled {
+  background: rgba(247, 245, 240, 0.96);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 rgba(14, 27, 51, 0.08);
+}
+#nav.scrolled .nav-brand,
+#nav.scrolled .nav-links a,
+#nav.scrolled .nav-phone { color: var(--navy); }
+#nav.scrolled .nav-brand .text-gold,
+#nav.scrolled .nav-links a:hover,
+#nav.scrolled .nav-phone:hover { color: var(--gold); }
+
+/* Practice cards */
+.practice-card {
+  background: #fff;
+  border: 1px solid rgba(14, 27, 51, 0.08);
+  border-radius: 12px;
+  padding: 2rem 1.75rem;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.practice-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -18px rgba(14, 27, 51, 0.35);
+  border-color: rgba(184, 146, 63, 0.5);
+}
+.practice-icon {
+  font-size: 1.9rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(184, 146, 63, 0.12);
+  border-radius: 10px;
+  margin-bottom: 1.1rem;
+}
+
+/* Why stats */
+.why-stat {
+  background: rgba(247, 245, 240, 0.06);
+  border: 1px solid rgba(212, 175, 104, 0.2);
+  border-radius: 12px;
+  padding: 1.6rem 1.4rem;
+}
+
+/* Results amounts */
+.result-amount {
+  border: 1px solid rgba(212, 175, 104, 0.25);
+  border-radius: 12px;
+  padding: 1.75rem;
+  text-align: center;
+  background: rgba(247, 245, 240, 0.03);
+}
+
+/* Testimonials */
+.testimonial {
+  background: rgba(247, 245, 240, 0.05);
+  border: 1px solid rgba(247, 245, 240, 0.1);
+  border-radius: 12px;
+  padding: 1.75rem;
+}
+
+/* Process */
+.process-step {
+  position: relative;
+  padding: 2rem 1.75rem;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid rgba(14, 27, 51, 0.08);
+}
+.process-num {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: rgba(184, 146, 63, 0.35);
+  line-height: 1;
+}
+
+/* Form */
+.form-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(14, 27, 51, 0.7);
+  margin-bottom: 0.4rem;
+}
+.form-input {
+  width: 100%;
+  border: 1px solid rgba(14, 27, 51, 0.18);
+  border-radius: 8px;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.95rem;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184, 146, 63, 0.18);
+}
+
+/* FAQ */
+.faq-item {
+  border: 1px solid rgba(14, 27, 51, 0.1);
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1.1rem 1.4rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  color: var(--gold);
+  font-size: 1.5rem;
+  font-weight: 400;
+  transition: transform 0.2s;
+}
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item p {
+  padding: 0 1.4rem 1.3rem;
+  color: rgba(14, 27, 51, 0.72);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* FABs */
+.fab {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s;
+}
+.fab:hover { transform: scale(1.08); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translate(-50%, 150%);
+  background: var(--navy-deep);
+  color: var(--paper);
+  padding: 0.85rem 1.5rem;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(212, 175, 104, 0.4);
+  z-index: 70;
+  transition: transform 0.35s ease;
+}
+.toast.show { transform: translate(-50%, 0); }
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .practice-card:hover, .fab:hover { transform: none; }
+}
